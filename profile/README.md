@@ -247,7 +247,9 @@ flowchart LR
 |---|---|---|
 | **26Q4 (NLT 27Q1)** | **WaddleAI**, **Waddles**, **Elder** | Open source + hosted SaaS (with **free tier**) |
 | **27H1** | **Tobogganing**, **Nest** | Open source + hosted SaaS (with **free tier**) |
-| **27H2** | **Remaining products** (Gough, PenguinCloud, Penguin, Penguin Mobile) | Open source + hosted SaaS (with **free tier**) |
+| **27H2** | **Remaining products** (Gough, PenguinCloud) | Open source + hosted SaaS (with **free tier**) |
+
+The **core framework** for **Penguin (`penguind`)** and **Penguin Mobile (`penguinm`)** is targeted for **26Q4 (NLT 27Q1)**, with each product's endpoint and mobile modules built alongside the main product release in those repos.
 
 Every release will be deployed in our own SaaS environment so you can try them out — and all of our SaaS customer-facing products will include a **free tier**!
 
