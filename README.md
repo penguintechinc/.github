@@ -251,7 +251,7 @@ flowchart LR
 
 The **core framework** for **Penguin (`penguind`)** and **Penguin Mobile (`penguinm`)** is targeted for **26Q4 (NLT 27Q1)**, with each product's endpoint and mobile modules built alongside the main product release in those repos.
 
-Hosted SaaS deployments begin in **27H1** (including **WaddleAI**, **Waddles**, and **Elder** alongside **Tobogganing** and **Nest**) so you can try them out — and all of our SaaS customer-facing products will include a **free tier**!
+Hosted SaaS deployments begin in **27H1** (including **WaddleAI**, **Waddles**, and **Elder** alongside **Tobogganing** and **Nest**) so you can try them out — and all of our SaaS customer-facing products will include a **free tier**! All initial SaaS hosting will be within the **USA**, with **EU hosting** added **no earlier than 27H2** (or later depending on demand).
 
 ---
 
