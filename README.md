@@ -240,18 +240,18 @@ Building toward large-enterprise scale, and rebuilding selected pieces on what w
 
 ```mermaid
 flowchart LR
-    Q4["26Q4 (NLT 27Q1)<br/>WaddleAI · Waddles · Elder"] --> H1["27H1<br/>Tobogganing · Nest"] --> H2["27H2<br/>Remaining Products"]
+    Q4["26Q4 (NLT 27Q1)<br/>WaddleAI · Waddles · Elder (OSS)<br/>penguind & penguinm Core Framework"] --> H1["27H1<br/>Tobogganing · Nest (OSS + SaaS)<br/>WaddleAI · Waddles · Elder (SaaS)<br/>USA Hosting + Free Tier"] --> H2["27H2+<br/>Gough · PenguinCloud (OSS + SaaS)<br/>EU Hosting (NET 27H2, demand-driven)"]
 ```
 
-| Target Window | Products | Availability |
-|---|---|---|
-| **26Q4 (NLT 27Q1)** | **WaddleAI**, **Waddles**, **Elder** | Open source (hosted SaaS in **27H1**, with **free tier**) |
-| **27H1** | **Tobogganing**, **Nest** *(+ **WaddleAI**, **Waddles**, **Elder** SaaS)* | Open source + hosted SaaS (with **free tier**) |
-| **27H2** | **Remaining products** (Gough, PenguinCloud) | Open source + hosted SaaS (with **free tier**) |
+| Target Window | Scope / Products | Availability | Hosting / Region |
+|---|---|---|---|
+| **26Q4 (NLT 27Q1)** | **WaddleAI**, **Waddles**, **Elder** | Open source (hosted SaaS in **27H1**) | Self-hosted |
+| **26Q4 (NLT 27Q1)** | **Penguin (`penguind`)**, **Penguin Mobile (`penguinm`)** | Core framework (product modules built alongside each main product) | Endpoint / Mobile |
+| **27H1** | **Tobogganing**, **Nest** *(+ **WaddleAI**, **Waddles**, **Elder** SaaS)* | Open source + hosted SaaS (with **free tier**) | **USA** |
+| **27H2** | **Gough**, **PenguinCloud** | Open source + hosted SaaS (with **free tier**) | **USA** |
+| **27H2+ (NET 27H2)** | **EU SaaS Expansion** | Hosted SaaS (with **free tier**, based on demand) | **EU** |
 
-The **core framework** for **Penguin (`penguind`)** and **Penguin Mobile (`penguinm`)** is targeted for **26Q4 (NLT 27Q1)**, with each product's endpoint and mobile modules built alongside the main product release in those repos.
-
-Hosted SaaS deployments begin in **27H1** (including **WaddleAI**, **Waddles**, and **Elder** alongside **Tobogganing** and **Nest**) so you can try them out — and all of our SaaS customer-facing products will include a **free tier**! All initial SaaS hosting will be within the **USA**, with **EU hosting** added **no earlier than 27H2** (or later depending on demand).
+All of our SaaS customer-facing products will include a **free tier**, and all initial SaaS hosting will be within the **USA** (with **EU hosting** added no earlier than **27H2**, or later depending on demand).
 
 ---
 
