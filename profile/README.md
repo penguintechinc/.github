@@ -236,7 +236,7 @@ Check the employer GPL-2.0 notice in our licenses for recognized contributors.
 
 Building toward large-enterprise scale, and rebuilding selected pieces on what we learned the first time. Expect active development, frequent releases, and honest changelogs.
 
-We are planning to have **WaddleAI**, **Waddles**, and **Elder** reach production release in **26Q4 (NLT 27Q1)**, while **Tobogganing** and **Nest** are targeted for **27H1**, and the remaining products for **27H2**. Each release will be deployed in our own SaaS environment in case you wish to try them out!
+We are planning to have **WaddleAI**, **Waddles**, and **Elder** reach production release in **26Q4 (NLT 27Q1)**, while **Tobogganing** and **Nest** are targeted for **27H1**, and the remaining products for **27H2**. Each release will be deployed in our own SaaS environment in case you wish to try them out — and all of our SaaS customer-facing products will include a **free tier**!
 
 <div align="center">
 
