@@ -2,10 +2,10 @@
 
 # 🐧 Penguin Technologies
 
-### Open source, open models, and multi-cloud — easier to run, and secure by default.
+### Securely powering your platform and AI infrastructure — open source, open models, multi-cloud.
 
-We build the whole open stack: bare metal to Kubernetes, data to AI, network to endpoint.
-Run it on your hardware, in any cloud, or across all of them — with the security already turned on.
+We build the complete, hardened stack for modern platform and AI infrastructure: bare metal to Kubernetes, data to AI control planes, zero-trust networking to endpoint agents.
+Run it on your own hardware, in any cloud, or across all of them — with the security already turned on.
 
 [**penguintech.io**](https://penguintech.io) · [**PenguinCloud**](https://penguincloud.io)
 
@@ -15,144 +15,150 @@ Run it on your hardware, in any cloud, or across all of them — with the securi
 
 ## Why we exist
 
-Modern infrastructure makes you pay twice: once in licensing, and again in the operational drag of gluing a dozen vendors together — each with its own control plane, its own identity model, its own lock-in. Open source was supposed to fix that. Too often it just moves the integration burden onto you.
+Modern platform and AI infrastructure makes you pay twice: once in licensing, and again in the operational drag of gluing a dozen vendors together — each with its own control plane, its own identity model, and its own security gaps. Open source was supposed to fix that. Too often it just moves the integration and hardening burden onto you.
 
-So we build the whole stack in the open, designed to fit together and designed to be left alone.
+So we build the whole stack in the open, engineered to work as one system and designed to be left alone.
 
 | Our goal | What that actually means |
 |---|---|
-| **Open source** | What ships open source *stays* open source. No rug pulls, no bait-and-switch re-licensing. |
-| **Open models** | AI that prefers open weights on hardware you control. Commercial providers are an option, never a dependency. |
-| **Multi-cloud** | Deploy once; run on bare metal, AWS, Azure, GCP, or all of them at once. No vendor's proprietary control plane in your critical path. |
-| **Secure by default** | Hardened defaults you have to deliberately opt *out* of — not a checklist you get around to after the incident. |
+| **Secure by default** | Hardened defaults you have to deliberately opt *out* of — zero-trust networking, PII redaction, and supply-chain verification baked in, not bolted on after an incident. |
+| **Platform & AI unified** | One control-plane philosophy from bare-metal provisioning and Kubernetes data services to GPU inference fleets and AI gateways. |
+| **Open source & open models** | What ships open source *stays* open source. AI defaults to open weights on hardware you control; commercial providers are an option, never a dependency. |
+| **Multi-cloud & air-gapped** | Deploy once; run on bare metal, AWS, Azure, GCP, or completely air-gapped. No vendor's proprietary control plane in your critical path. |
 
 ---
 
 ## The stack
 
-Two things live in this org, and they are not the same kind of thing.
-
-Most of it is one portfolio for **secure infrastructure and secure AI** — each product useful alone, with **PenguinCloud as the overlay** that makes the whole set portable across bare metal, any cloud, or all of them at once.
+Most of this organization is one cohesive portfolio for **securely powering your platform and AI infrastructure** — each product useful on its own, with **PenguinCloud** tying the core infrastructure, networking, and AI control planes together across bare metal, any cloud, or hybrid environments.
 
 ```
    ╭─────────────────────────────────────────────────────────────────────────────╮
-   │  PenguinCloud              deploy once — any cloud, bare metal, air-gapped  │
+   │  PenguinCloud              unified hybrid-cloud & MSP management portal     │
    ╰─────────────────────────────────────────────────────────────────────────────╯
-        overlays everything below
+        unifies everything below
    ┌─────────────────────────────────────────────────────────────────────────────┐
-   │  SECURE AI   WaddleAI      open models, on your own GPUs                    │
-   │  GOVERNANCE  Elder         infrastructure + internal ticketing              │
-   │              SkausWatch    prove it's safe                                  │
-   │  ACCESS      Tobogganing   zero-trust network access                        │
-   │              Squawk        authenticated DNS                                │
-   │              Penguin       one hardened endpoint client                     │
-   │  FOUNDATION  Gough         bare metal to Kubernetes                         │
-   │              Nest          data, storage, databases                         │
+   │  AI INFRA    WaddleAI      AI control plane, GPU fleets, proxy & guardrails │
+   │  GOVERNANCE  Elder         WIRED IT assets, identity, SBOM/CVE & playbooks  │
+   │  ACCESS      Tobogganing   SASE / ZTNA, WireGuard, DoH/DoT DNS (incl. Squawk)│
+   │              Penguin       unified Rust endpoint agent (penguind) + mobile  │
+   │  FOUNDATION  Gough         bare-metal PXE, LXD hypervisor & K8s provisioning│
+   │              Nest          multi-cloud & K8s data, storage, DBs & streaming │
    └─────────────────────────────────────────────────────────────────────────────┘
 
    ╭─────────────────────────────────────────────────────────────────────────────╮
-   │  Waddles                   community and customer hub                       │
-   │                            ← Current + Elder's customer-facing CRM          │
+   │  Waddles                   community & bot platform (WASI 0.2 App Bundles)  │
+   │  Experiments               consolidated prototypes (Current, SkausWatch, …) │
    ╰─────────────────────────────────────────────────────────────────────────────╯
 ```
 
 ### Common by design
 
-Whatever you deploy, the foundations are the same. Nearly every product here is:
+Whatever you deploy, the foundations are the same. Every core product is built on shared engineering guarantees:
 
-- **Multi-tenant from the ground up** — the tenant boundary is enforced at the query layer and checked before anything else, not bolted on as a filter someone has to remember.
-- **OIDC scope-based for every role** — permissions resolve to OIDC scopes, never role names. Roles are just pre-bundled scope sets, so a new role never means new authorization code.
-- **Short-lived JWTs by default** — one-hour tokens, refresh tokens that rotate on every use, and a reused refresh token treated as compromise that revokes the whole chain.
+- **Multi-tenant from the ground up** — tenant isolation is enforced at the query layer and checked before anything else, not bolted on as a filter someone has to remember.
+- **OIDC scope-based authorization** — permissions resolve to OIDC scopes (`resource:action`), never role names. Roles are pre-bundled scope sets, so a new role never means new authorization code.
+- **Short-lived JWTs & SPIFFE-ready mTLS** — one-hour tokens, refresh tokens that rotate on every use (reuse revokes the chain), and SPIFFE/X.509-SVID readiness across every service.
 
-One identity model across the whole stack means access review is a single conversation instead of eleven of them.
+One identity and security model across your platform and AI stack means access review is a single conversation instead of ten of them.
 
 ---
 
-### Foundation — metal, clusters, and data
+### Foundation — bare metal, clusters, and data
 
-| Project | What it does | Live |
-|---|---|---|
-| [**Gough**](https://github.com/penguintechinc/gough) | Hypervisor and bare-metal automation | [gough.app](https://gough.app) |
-| [**Nest**](https://github.com/penguintechinc/nest) | Kubernetes-native and public cloud centralized data infrastructure  (Storage and DB as a Service| [nestdata.app](https://nestdata.app) |
+| Project | What it does | Release | Live |
+|---|---|---|---|
+| [**Gough**](https://github.com/penguintechinc/gough) | Bare-metal PXE/iPXE, LXD hypervisor, and Kubernetes provisioning | `release/v1.0.X` | [gough.app](https://gough.app) |
+| [**Nest**](https://github.com/penguintechinc/nest) | Kubernetes-native and multi-cloud data infrastructure (Storage & DBaaS) | `release/v1.2.x` | [nestdata.app](https://nestdata.app) |
 
-**Gough** discovers a physical server over PXE and hands you a running Kubernetes cluster — then keeps going into AWS, Azure, GCP, Vultr, and LXD from the same control plane. Cosign-signed deployment templates, Vault PKI, SPIRE mTLS, and an append-only audit chain mean the provenance of every node is something you can prove, not just assert. Manage locally on your hardware, or in AWS, GCP, Vultr, and/or Azure!
+**Gough** discovers physical servers over PXE/iPXE and provisions Canonical LXD workloads and full Kubernetes clusters (`k8s-controller` / `k8s-worker` biomes) — then extends into AWS, Azure, GCP, Vultr, and local LXD from the same control plane (`api-manager`, `access-agent`, `discovery-agent`, `worker-ipxe`).
 
-**Nest** turns storage, databases, search, streaming, and analytics into Kubernetes custom resources. Declare a `DataResource` and get Ceph volumes, PostgreSQL with PITR, Valkey, Kafka, OpenSearch, or ClickHouse — provisioned on-cluster, pointed at a cloud provider, or adopted from what you already run, switchable per resource without re-architecting. Manage locally on your hardware, or in AWS, GCP, Vultr, and/or Azure!
+**Nest** turns storage, databases, search, streaming, and analytics into a single Kubernetes `DataResource` custom resource across three origination modes:
+- **Managed (`origination: managed`)** — provisions and lifecycle-manages Rook-Ceph (block, file, S3-compatible object), CNPG PostgreSQL with PITR, Valkey/Redis, Kafka, OpenSearch, ClickHouse, Trino, Iceberg, vector databases, NFS, and iSCSI on-cluster.
+- **Cloud-Native (`origination: external`)** — provisions AWS EBS/S3, Azure Managed Disk/Blob, and GCP Persistent Disk/GCS via native provider APIs with unified tenant isolation and quotas.
+- **Imported (`origination: imported`)** — adopts existing RDS/Aurora, Cloud SQL, or self-hosted endpoints in strictly read-only mode for unified monitoring without taking ownership.
+
+---
 
 ### Access & network — zero trust, all the way to the endpoint
 
-| Project | What it does | Live |
-|---|---|---|
-| [**Tobogganing**](https://github.com/penguintechinc/tobogganing) | SASE / Zero Trust Network Access on WireGuard | [tobogganing.app](https://tobogganing.app) |
-| [**Squawk**](https://github.com/penguintechinc/squawk) | Authenticated DNS-over-HTTPS with per-domain access control | [squawkmgr.app](https://squawkmgr.app) |
-| [**Penguin**](https://github.com/penguintechinc/penguin) | One modular client for desktop and mobile | |
+| Project | What it does | Release | Live |
+|---|---|---|---|
+| [**Tobogganing**](https://github.com/penguintechinc/tobogganing) | SASE / ZTNA, WireGuard, SD-WAN, and DoH/DoT DNS security | `release/v1.2.X` | [tobogganing.app](https://tobogganing.app) |
+| [**Penguin (`penguind`)**](https://github.com/penguintechinc/penguind) | Unified hardened Rust endpoint & server agent | `release/v0.1.X` | [penguintech.io](https://penguintech.io) |
+| [**Penguin Mobile (`penguinm`)**](https://github.com/penguintechinc/penguinm) | Unified Flutter/Dart mobile monorepo (Android & iOS) | `release/v0.1.X` | |
 
-**Tobogganing** is ZTNA without the enterprise VPN tax — WireGuard transport, dual X.509-certificate *and* SSO authentication, domain/IP/protocol/port firewalling, traffic mirroring to your IDS, and Suricata plus STIX/TAXII threat feeds. Self-hosted, no per-seat licensing, and no proprietary blobs in the data path.
+**Tobogganing** is an open-source SASE and Zero-Trust Network Access platform organized around **Security, Connectivity, and Policies (SCP)** across intra-cluster, inter-cluster, and external boundaries. It combines a Python 3.13/Quart `hub-api` control plane (`netsvcs`, `threatintel` with STIX/TAXII IOC feeds, `sase` Secure Web Gateway & DDoS protection, `sdwan`, `ziti`), a Go `hub-router` data plane (WireGuard termination, deny-by-default per-user firewall, out-of-band traffic mirroring), a unified Rust `node-agent` (`aya`/`tonic`), and the `netsvcs-dns` DoH/DoT DaemonSet (absorbing **Squawk** for split-horizon DNS and IOC filtering).
 
-**Squawk** puts authentication and per-user, per-domain policy in front of DNS itself, so resolution stops being the one unauthenticated hop in an otherwise zero-trust network.
+**Penguin (`penguind`)** has completed its Go → Rust migration into a single Cargo workspace providing the privileged daemon (`penguind`), unprivileged CLI (`penguin`), and system tray (`penguin-tray`). It hosts PenguinTech modules (Squawk DoH, Tobogganing SASE, and future agents) behind one plugin framework (wire-compatible with `hashicorp go-plugin`) and coexists cleanly with OpenTelemetry and FleetDM.
 
-**Penguin** is the single client your users install — Tobogganing, Squawk, and more as modules on one hardened core, across Windows, macOS, Linux, iOS, and Android. One agent to deploy and update, not one per product.
-
-### Governance — know what you run, then prove it's safe
-
-| Project | What it does | Live |
-|---|---|---|
-| [**Elder**](https://github.com/penguintechinc/elder) | Asset, entity, and relationship tracking | [elderrms.app](https://elderrms.app) |
-| [**SkausWatch**](https://github.com/penguintechinc/skauswatch) | Cloud security, threat intel, and vulnerability management | [skauswatch.app](https://skauswatch.app) |
-
-**Elder** maps what infrastructure you actually have and how it connects — resources, identities, dependencies, and organizational hierarchy — with identity sync across Okta, LDAP/AD, AWS, GCP, and Google Workspace, SBOM ingestion with vulnerability tracking, and PII/PHI/PCI metadata attached to the data stores that hold it. Audit-ready records instead of a spreadsheet nobody trusts. Elder also keeps ticketing — scoped to **internal company operations**. Customer-facing support and CRM move to Waddles; the dividing line is simply whether the person on the other end works for you.
-
-**SkausWatch** scans S3 with ClamAV and YARA, enriches findings through VirusTotal and AlienVault OTX, runs Nuclei, ZAP, and OpenVAS against your infrastructure, and monitors hosts with an EDR agent that deploys as a read-only Kubernetes DaemonSet. Optional modules add envelope-encrypted secrets management with JIT access and a full X.509/SSH certificate authority.
-
-### Platform & AI
-
-| Project | What it does | Live |
-|---|---|---|
-| [**PenguinCloud**](https://github.com/penguintechinc/penguincloud) | Secure multi-cloud and hybrid deployment | [penguincloud.io](https://penguincloud.io) |
-| [**WaddleAI**](https://github.com/penguintechinc/waddleai) | Self-hosted AI gateway and coding assistant | [waddleai.app](https://waddleai.app) |
-
-**PenguinCloud** is the overlay that makes everything else portable — workload and storage deployment across multi-cloud and hybrid environments, including air-gapped, with self-testing and self-healing built into the images rather than bolted on afterward.
-
-**WaddleAI** puts one OpenAI-compatible endpoint in front of Ollama, llama.cpp, OpenAI, Anthropic, Gemini, Bedrock, Azure, and Cohere — with prompt-injection detection, PII/PCI filtering, per-user and per-team budget quotas, and virtual API keys. It runs open models on your own GPUs, in your own cluster, air-gapped if you need it, and treats commercial providers as replaceable fallbacks. Ships with PenguinCode, a CLI and VS Code coding assistant that keeps your source on your machine.
+**Penguin Mobile (`penguinm`)** consolidates all PenguinTech mobile apps into a single Flutter/Dart monorepo (with Kotlin/Swift native-only bridges) backed by shared auth, telemetry, offline sync, and license-gated modules.
 
 ---
 
-## Waddles — a different animal
+### Governance — know what you run, automate remediation, prove it's safe
 
-Everything above exists to run secure infrastructure and secure AI. Waddles doesn't, and that's deliberate.
+| Project | What it does | Release | Live |
+|---|---|---|---|
+| [**Elder**](https://github.com/penguintechinc/elder) | Unified IT asset, identity governance, security & automation platform | `release/v4.0.X` | [elderrms.app](https://elderrms.app) |
 
-| Project | What it does | Live |
-|---|---|---|
-| [**Waddles**](https://github.com/penguintechinc/waddlebot) | Community, customer, and relationship management | [waddles.app](https://waddles.app) |
-| [**Current**](https://github.com/penguintechinc/current) | Link shortening and click analytics — consolidating into Waddles | [currenturl.app](https://currenturl.app) |
+**Elder** brings your entire internal IT estate into one graph-backed control plane built around the **WIRED** model (*Workstreams, Issues, Relationships, Entities, Documents*):
+- **Asset & Infrastructure Inventory** — unified CMDB across cloud, Kubernetes, VMs, and endpoints with auto-discovery, interactive Topology Maps, React-Flow Diagrams, and full IPAM.
+- **Identity & Access Governance** — consolidated identity directory with SAML 2.0 / OIDC SSO, SCIM 2.0 provisioning, periodic Access Reviews, and Secrets / API Keys / Certificate tracking.
+- **Security & Compliance** — continuous SBOM and CVE scanning via remote-capable `svc-scanner` fleets, vulnerability tracking, compliance metadata, and immutable Audit Logs.
+- **Workstreams & Automation** — event- and schedule-driven Visual Playbooks with Human Approvals, sandboxed serverless CodeRuns via `svc-runworker`, HMAC Webhooks, and S3 + Valkey CSV bulk imports.
+- **Built for Everywhere** — modern React WebUI, hosted **MCP server** (`hub-mcp`) for AI agents, **Python & Rust SDKs**, and a standalone **Rust CLI** (`elder`).
 
-It started as a practical objection: we didn't want to pay for a community and customer management platform, so we built one on top of our waddlebot project. It runs communities across Twitch, Discord, Slack, YouTube, and Kick from a single multi-tenant deployment — AI-powered interactions, loyalty and reputation, minigames, giveaways, event calendars, and a visual workflow builder — with the same RBAC and audit logging discipline as the rest of the portfolio.
+---
 
-It is becoming **our community and customer hub**, and it is growing by consolidation rather than sprawl:
+### Platform & AI infrastructure
 
-- **Current** brings branded short links, QR codes, and click analytics — campaign tracking where the campaigns already live. It remains usable standalone today.
-- **Elder's customer-facing support and CRM** bring customer records, relationships, and support conversations. Elder keeps internal ticketing for your own staff; anything aimed at a customer lives here.
+| Project | What it does | Release | Live |
+|---|---|---|---|
+| [**PenguinCloud**](https://github.com/penguintechinc/penguincloud) | Unified hybrid-cloud & MSP management portal | `release/v0.1.x` | [penguincloud.io](https://penguincloud.io) |
+| [**WaddleAI**](https://github.com/penguintechinc/waddleai) | The Control Plane for AI — proxy, GPU fleets & coding assistant | `release/v0.5.X` | [waddleai.app](https://waddleai.app) |
 
-One place where communities, customers, and the links that reach them all live — instead of three products and an integration problem. PenguinCloud doesn't overlay it, and doesn't need to. Different job, same engineering standards.
+**PenguinCloud** is the unified management and WebUI layer for MSPs, Enterprises, and hosting providers — bringing core infrastructure systems (**Gough**, **Nest**, **Tobogganing**) together with **WaddleAI**, **Elder**, and **Waddles** under one coherent hybrid-cloud control plane via direct API integration.
 
-*(The repo is still named `waddlebot` — the project outgrew the name.)*
+**WaddleAI** is the control plane for AI infrastructure — sitting in front of commercial and self-hosted models alike so policy, security, and cost visibility belong to your platform rather than whichever provider serves the request:
+- **OpenAI & Anthropic-compatible proxy** (`/v1/chat/completions`, `/v1/messages`) routing across OpenAI, Anthropic, Google Gemini, xAI, AWS Bedrock, local **Ollama**, self-hosted **llama.cpp** DaemonSets with shared RWX model caches, and **vLLM on Ray** across mixed NVIDIA/AMD/Intel GPU nodes.
+- **Platform-owned AI security** — PII detection and redaction, prompt-injection scanning (including native Granite/Gemma request security), output guardrails, personal vs. organizational memory scopes, and full audit logging across every provider.
+- **Efficiency without degrading the harness** — caching, JIT RAG, lazy MCP loading, virtual API keys, per-user and per-team budget quotas, and OpenTelemetry `gen_ai.*` span tracing.
+- **WaddleAI Assistant (PenguinCode)** — multi-agent coding companion (CLI & VS Code extension) with local Ollama or platform-routed inference, persistent memory, documentation RAG, and MCP tool discovery.
+
+---
+
+## Waddles — community & bot platform
+
+| Project | What it does | Release | Live |
+|---|---|---|---|
+| [**Waddles**](https://github.com/penguintechinc/waddles) | Multi-platform community & bot platform with WASI 0.2 App Bundles | `release/v3.0.X` | [waddles.app](https://waddles.app) |
+
+**Waddles** (formerly `waddlebot`) unifies Twitch, Discord, Slack, YouTube, Kick, Microsoft Teams, Mattermost, and Google Chat into one tenant-isolated control plane built around the **SCCEBM** (*Socials, Customer, Community, Event, Bot, Marketing*) architecture. Every extension ships as a versioned **App Bundle** running as a credential-less **WASI 0.2 WebAssembly component** inside **gVisor (`runsc`)** sandboxes, with polyglot SDKs (Python, Rust, JS/TS), live OBS overlays, native WebRTC/HLS/RTMP/AV1 streaming, cross-platform moderation, and AI routing with token billing.
+
+---
+
+## Experiments & consolidated projects
+
+Several standalone tools and earlier products — including **Current** (URL shortener, now [`current-urlshortener/`](https://github.com/penguintechinc/experiments/tree/main/current-urlshortener) in `experiments`), [**SkausWatch**](https://github.com/penguintechinc/skauswatch) (security scanning & threat intel prototypes), and [**Squawk**](https://github.com/penguintechinc/squawk) (multistep DoH/DoT DNS) — have been merged/consolidated into [**experiments**](https://github.com/penguintechinc/experiments) (MPL-2.0) or absorbed into core platform products:
+
+- **[`experiments`](https://github.com/penguintechinc/experiments)** houses self-contained prototypes and consolidated repos including `aiassistant/`, `agentic-kanban/`, `current-urlshortener/`, `openshell/`, `orca-discord-bridge/`, and `squawk-multistepdns/` (alongside consolidated `current` and `skauswatch` work).
+- **Production capabilities live on in the core stack**: DNS-over-HTTPS/TLS security and IOC filtering live in **Tobogganing** (`netsvcs`), while continuous SBOM/CVE scanning and compliance workflows live in **Elder** (`svc-scanner`).
 
 ---
 
 ## Penguin Libs — MIT, and yours to use
 
-Everything above is built on [**penguin-libs**](https://github.com/penguintechinc/penguin-libs): the shared auth, data-access, licensing, and UI foundations our own products depend on. It's **MIT licensed and published to public registries** — no private scopes, no internal-only registry, no account required. Use it in your own projects, with or without anything else in this org.
+Everything above is built on [**penguin-libs**](https://github.com/penguintechinc/penguin-libs): the shared auth, data-access, RPC, licensing, and UI foundations our own products depend on. Published to public registries under **MIT** (and **Apache-2.0** for `pRPC` HTTP/3/QUIC packages) — no private scopes, no account required.
 
 | Language | Install from | What you get |
 |---|---|---|
-| **Python** | PyPI | `penguin-aaa` (OIDC, RBAC scopes, SPIFFE, tenant isolation) · `penguin-dal` (data access across SQL, cache, stream, and document backends) · `penguin-sal` (one API over multiple secrets backends) · `penguin-utils` (sanitized logging) · `penguin-limiter` · `penguin-email` · `penguin-licensing` |
-| **TypeScript / React** | public npm | `@penguintechinc/react-aaa` (auth context, OIDC client, token manager, protected routes) · `@penguintechinc/react-libs` · `@penguintechinc/react-testutils` |
-| **Go** | `go get github.com/penguintechinc/penguin-libs/packages/{name}` | `go-aaa` (OIDC RP with PKCE + SPIFFE) · `go-h3` (HTTP/3 interceptors) · `go-dal` · `go-logging` · `go-numa` (NUMA-aware buffer pools) · `go-xdp` (XDP/AF_XDP helpers) |
-| **Rust · Flutter** | in the repo, publishing in progress | `penguin-h3-tower` and `penguin-rpc` (Connect RPC over HTTP/3) · `flutter_libs` (shared widgets, theming, login, sidebar) |
+| **Python** | PyPI | `penguin-aaa` (OIDC, RBAC scopes, SPIFFE, tenant isolation) · `penguin-dal` (SQLAlchemy, cache, stream, document backends) · `penguin-sal` (secrets) · `penguin-crypto` · `penguin-security` · `penguin-limiter` · `penguin-licensing` · `penguin-email` · `penguin-utils` · `penguin-rpc` (pRPC over HTTP/3, Apache-2.0) |
+| **TypeScript / React** | public npm (`@penguintechinc/*`) | `react-aaa` (auth context, OIDC, token manager, protected routes) · `react-libs` · `react-login` · `react-form-builder` · `react-sidebar` · `react-hooks` · `react-console-version` · `react-testutils` |
+| **Go** | `go get github.com/penguintechinc/penguin-libs/packages/{name}` | `go-aaa` (OIDC RP with PKCE + SPIFFE) · `go-h3` (HTTP/3 interceptors) · `go-dal` · `go-logging` · `go-numa` (NUMA-aware buffer pools) · `go-xdp` (XDP/AF_XDP helpers) · `go-rpc` (Apache-2.0) |
+| **Rust** | in the repo | `penguin-rpc` and `penguin-h3-tower` (Connect RPC over HTTP/3, Apache-2.0) · `penguin-licensing` (license entitlement + PostHog feature flags) |
 
-Packages are **MIT**, except the HTTP/3 RPC packages, which are Apache-2.0 — both permissive, both fine for commercial use.
-
-Publishing to public registries under MIT isn't incidental. It's the same rule as the rest of the stack: the things we build to make our work easier should make yours easier too.
+*(Mobile shared Dart/Flutter code is migrating from `penguin-libs` into `penguinm`.)*
 
 ---
 
@@ -170,18 +176,20 @@ That background shows up as engineering defaults, not marketing bullets:
 | **PII tokenization** | One identity table per product. Everything else references UUIDs. No PII in logs, cache keys, or downstream tables. |
 | **Validated in *and* out** | Inputs validated server-side, and every response scoped to an explicit schema — because an over-sharing endpoint fails silently and is far harder to notice than a crash. |
 | **Rootless by default** | Rootless container runtime *and* non-root process, at both layers. Exceptions require a documented, approved reason. |
-| **Default-deny networking** | Deny-by-default network policy in every namespace, egress filtered to known destinations, external access scoped to the port a pod actually serves. |
+| **Default-deny networking** | Deny-by-default `CiliumNetworkPolicy` in every namespace, egress filtered to known destinations, external access scoped to the port a pod actually serves. |
 | **Supply chain discipline** | Every dependency pinned to an immutable, cryptographically verified reference — SHA256 digests for images, hashed requirements, full commit SHAs for CI actions. No `latest`, anywhere. |
 | **Scanned before it ships** | SAST, DAST, dependency audit, container, IaC, and secrets scanning run in pre-commit and pre-push hooks — not just in CI where they're easy to ignore. |
 | **90% coverage, enforced** | Lines, branches, functions, statements — every language. Builds fail below the threshold. Every bug reported gets a regression test before its issue closes. |
 
-The reason to care: none of this is something you have to configure, buy as an add-on tier, or remember to turn on. It's how the software is built, so the secure path is the default path — and the paranoid can read every line of it.
+None of this is something you have to configure, buy as an add-on tier, or remember to turn on. It's how the software is built, so the secure path is the default path — and the paranoid can read every line of it.
 
 ---
 
 ## What this means for you
 
-**If you run the infrastructure** — fewer pagers. Everything self-tests, health-checks, and scales horizontally; provisioning, data services, and access control speak the same identity model instead of four different ones.
+**If you run the platform** — fewer pagers. Bare-metal provisioning, Kubernetes data services, zero-trust networking, and endpoint agents share one identity model and self-test out of the box.
+
+**If you run AI infrastructure** — control without lock-in. Route across open-weight GPU fleets and commercial APIs through one hardened proxy with PII redaction, prompt-injection defense, quotas, and OpenTelemetry tracing.
 
 **If you write the code** — stop caring whether you're on bare metal or which cloud. Deploy once, run anywhere, and pull MIT-licensed libraries off public registries instead of rebuilding auth and data access for the fourth time.
 
@@ -210,9 +218,7 @@ Paid tiers gate advanced organizational capabilities — the kind you only need 
 
 ## Licensing
 
-Most products are **AGPL-3.0 with a contributor and commercial-use exception**. In plain terms: use them, run them internally, modify them, and build on them freely — we only want to make sure nobody repackages and resells our work. Organizations that employ official contributors receive community-edition access under limited GPL-2.0 terms. The exception is **penguin-libs**, which is MIT and published to PyPI, npm, and Go module registries for anyone to use, commercially or otherwise.
-
-Organizations employing official contributors get community-edition access under GPL-2.0 terms. See each repository's `LICENSE` for specifics.
+Most products are **AGPL-3.0 with a contributor and commercial-use exception**. In plain terms: use them, run them internally, modify them, and build on them freely — we only want to make sure nobody repackages and resells our work. Organizations that employ official contributors receive community-edition access under limited GPL-2.0 terms. The exception is **penguin-libs**, which is MIT (and Apache-2.0 for `pRPC` packages) and published to PyPI, npm, and Go module registries for anyone to use, commercially or otherwise, and **experiments**, which is MPL-2.0.
 
 Non-profits can reach out for a free self-hosted professional level license!
 
