@@ -241,6 +241,6 @@ We are planning to have **WaddleAI**, **Waddles**, and **Elder** reach productio
 <div align="center">
 
 **Found something broken? Open an issue.**
-**Found something insecure? We run responsible disclosure — please report it privately rather than in a public issue.**
+**Found something insecure? We run responsible disclosure — please report it privately to [security-disclosure@penguintech.io](mailto:security-disclosure@penguintech.io) rather than in a public issue.**
 
 </div>
