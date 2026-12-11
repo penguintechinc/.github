@@ -88,7 +88,7 @@ One identity and security model across your platform and AI stack means access r
 | [**Penguin (`penguind`)**](https://github.com/penguintechinc/penguind) | Unified hardened Rust endpoint & server agent | `release/v0.1.X` | [penguintech.io](https://penguintech.io) |
 | [**Penguin Mobile (`penguinm`)**](https://github.com/penguintechinc/penguinm) | Unified Flutter/Dart mobile monorepo (Android & iOS) | `release/v0.1.X` | |
 
-**Tobogganing** is an open-source SASE and Zero-Trust Network Access platform organized around **Security, Connectivity, and Policies (SCP)** across intra-cluster, inter-cluster, and external boundaries. It combines a Python 3.13/Quart `hub-api` control plane (`netsvcs`, `threatintel` with STIX/TAXII IOC feeds, `sase` Secure Web Gateway & DDoS protection, `sdwan`, `ziti`), a Go `hub-router` data plane (WireGuard termination, deny-by-default per-user firewall, out-of-band traffic mirroring), a unified Rust `node-agent` (`aya`/`tonic`), and the `netsvcs-dns` DoH/DoT DaemonSet (absorbing **Squawk** for split-horizon DNS and IOC filtering).
+**Tobogganing** is an open-source SASE and Zero-Trust Network Access platform organized around **Security, Connectivity, and Policies (SCP)** across intra-cluster, inter-cluster, and external boundaries. It combines a Python 3.13/Quart `hub-api` control plane (`netsvcs`, `threatintel` with STIX/TAXII IOC feeds, `sase` Secure Web Gateway & DDoS protection, `sdwan`, `ziti`), a Go `hub-router` data plane (WireGuard termination, deny-by-default per-user firewall, out-of-band traffic mirroring), a unified Rust `node-agent` (`aya`/`tonic`), and the `netsvcs-dns` DoH/DoT DaemonSet (absorbing **Squawk** for split-horizon DNS and IOC filtering). It also employs **OpenZiti** to even further implement the **CSA SDP (Software-Defined Perimeter)** paradigm.
 
 **Penguin (`penguind`)** has completed its Go → Rust migration into a single Cargo workspace providing the privileged daemon (`penguind`), unprivileged CLI (`penguin`), and system tray (`penguin-tray`). It hosts PenguinTech modules (Squawk DoH, Tobogganing SASE, and future agents) behind one plugin framework (wire-compatible with `hashicorp go-plugin`) and coexists cleanly with OpenTelemetry and FleetDM.
 
@@ -170,9 +170,9 @@ That background shows up as engineering defaults, not marketing bullets:
 
 | Practice | How it works in these repos |
 |---|---|
-| **Zero trust between services** | Every service is SPIFFE-ready and accepts mTLS/X.509-SVID identity. Every inter-service call carries a short-lived signed JWT — including internal gRPC. No long-lived shared secrets. |
+| **Zero trust between services** | Every service is SPIFFE-ready and accepts mTLS/X.509-SVID identity, and every inter-service call carries a short-lived signed JWT — including internal gRPC — with no long-lived shared secrets. Beyond SPIFFE auth, we drop our own **Tetragon**, **Kyverno**, and **NetworkPolicy** (`CiliumNetworkPolicy`) policies directly into the repos for you to use, enforcing authentication and networking/namespace microsegmentation wherever possible — and employ **OpenZiti** in Tobogganing to further implement the **CSA SDP** paradigm. |
 | **Scope-based authorization** | Permission decisions run on OIDC scopes, never role names. Tenant isolation is a hard boundary enforced at the query layer, checked before anything else. |
-| **Encrypted both directions** | TLS 1.2+ minimum in transit, at-rest encryption on every store holding sensitive data — database, object storage, and backups alike. Platform-managed keys are the baseline, not the upsell. |
+| **Encrypted both directions** | TLS 1.2+ minimum in transit, at-rest encryption on every store holding sensitive data — database, object storage, and backups alike — and we are **quickly adopting post-quantum encryption across all products**. Platform-managed keys are the baseline, not the upsell. |
 | **PII tokenization** | One identity table per product. Everything else references UUIDs. No PII in logs, cache keys, or downstream tables. |
 | **Validated in *and* out** | Inputs validated server-side, and every response scoped to an explicit schema — because an over-sharing endpoint fails silently and is far harder to notice than a crash. |
 | **Rootless by default** | Rootless container runtime *and* non-root process, at both layers. Exceptions require a documented, approved reason. |
@@ -212,13 +212,13 @@ The split is consistent across the portfolio, and the core is never the thing we
 |---|---|---|
 | **Free / Community** | Individuals, non-commercial use, and small startups still finding their footing | The complete core product — not a trial, not a crippled demo |
 | **Professional** | Established organizations, typically 50–150 people | Whitelabelling and Google OAuth2 SSO |
-| **Enterprise** | Larger established companies, government, and regulated industries | SAML 2.0 / OIDC SSO, audit logging and compliance tooling, external KMS, advanced analytics, and WaddleAI |
+| **Enterprise** | Larger established companies, government, and regulated industries | SAML 2.0 / OIDC SSO, audit logging and compliance tooling, **default external KMS encryption for all at-rest data** (databases, object storage, backups, etc. — letting you control encryption in-app from a trusted source like AWS KMS), advanced analytics, and WaddleAI |
 
 Paid tiers gate advanced organizational capabilities — the kind you only need once you have a compliance team. They never gate the product itself.
 
 ## Licensing
 
-Most products are **AGPL-3.0 with a contributor and commercial-use exception**. In plain terms: use them, run them internally, modify them, and build on them freely — we only want to make sure nobody repackages and resells our work. Organizations that employ official contributors receive community-edition access under limited GPL-2.0 terms. The exception is **penguin-libs**, which is MIT (and Apache-2.0 for `pRPC` packages) and published to PyPI, npm, and Go module registries for anyone to use, commercially or otherwise, and **experiments**, which is MPL-2.0.
+Most products are **AGPL-3.0 with a contributor and commercial-use exception**. In plain terms: use them, run them internally, modify them, and build on them freely — we only want to make sure nobody repackages and resells our work. Organizations that employ official contributors receive community-edition access under limited GPL-2.0 terms, and **contributor companies can also fork our code using GPL-2.0 terms**. The exception is **penguin-libs**, which is MIT (and Apache-2.0 for `pRPC` packages) and published to PyPI, npm, and Go module registries for anyone to use, commercially or otherwise, and **experiments**, which is MPL-2.0.
 
 Non-profits can reach out for a free self-hosted professional level license!
 
