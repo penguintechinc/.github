@@ -239,8 +239,34 @@ Building toward large-enterprise scale, and rebuilding selected pieces on what w
 ### Production Release Roadmap
 
 ```mermaid
-flowchart LR
-    Q4["26Q4 (NLT 27Q1)<br/>WaddleAI · Waddles · Elder (OSS)<br/>penguind & penguinm Core Framework"] --> H1["27H1<br/>Tobogganing · Nest (OSS + SaaS)<br/>WaddleAI · Waddles · Elder (SaaS)<br/>USA Hosting + Free Tier"] --> H2["27H2+<br/>Gough · PenguinCloud (OSS + SaaS)<br/>EU Hosting (NET 27H2, demand-driven)"]
+gantt
+    title Production Release Roadmap
+    dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+
+    section Open Source
+    WaddleAI (26Q4 / NLT 27Q1)            :2026-10-01, 2027-03-31
+    Waddles (26Q4 / NLT 27Q1)             :2026-10-01, 2027-03-31
+    Elder (26Q4 / NLT 27Q1)               :2026-10-01, 2027-03-31
+    Tobogganing (27H1)                    :2027-01-01, 2027-06-30
+    Nest (27H1)                           :2027-01-01, 2027-06-30
+    Gough (27H2)                          :2027-07-01, 2027-12-31
+    PenguinCloud (27H2)                   :2027-07-01, 2027-12-31
+
+    section Core Framework
+    penguind & penguinm (26Q4 / NLT 27Q1) :2026-10-01, 2027-03-31
+
+    section Hosted SaaS (USA - Free Tier)
+    WaddleAI (27H1)                       :2027-01-01, 2027-06-30
+    Waddles (27H1)                        :2027-01-01, 2027-06-30
+    Elder (27H1)                          :2027-01-01, 2027-06-30
+    Tobogganing (27H1)                    :2027-01-01, 2027-06-30
+    Nest (27H1)                           :2027-01-01, 2027-06-30
+    Gough (27H2)                          :2027-07-01, 2027-12-31
+    PenguinCloud (27H2)                   :2027-07-01, 2027-12-31
+
+    section Hosted SaaS (EU - NET 27H2)
+    EU Hosting (demand-driven)            :2027-07-01, 2027-12-31
 ```
 
 | Target Window | Scope / Products | Availability | Hosting / Region |
