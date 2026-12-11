@@ -251,6 +251,8 @@ flowchart LR
 
 Every release will be deployed in our own SaaS environment so you can try them out — and all of our SaaS customer-facing products will include a **free tier**!
 
+---
+
 <div align="center">
 
 **Found something broken? Open an issue.**
