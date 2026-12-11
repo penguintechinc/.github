@@ -220,7 +220,7 @@ Paid tiers gate advanced organizational capabilities — the kind you only need 
 
 Most products are **AGPL-3.0 with a contributor and commercial-use exception**. In plain terms: use them, run them internally, modify them, and build on them freely — we only want to make sure nobody repackages and resells our work. Organizations that employ official contributors receive community-edition access under limited GPL-2.0 terms, and **contributor companies can also fork our code using GPL-2.0 terms**. The exception is **penguin-libs**, which is MIT (and Apache-2.0 for `pRPC` packages) and published to PyPI, npm, and Go module registries for anyone to use, commercially or otherwise, and **experiments**, which is MPL-2.0.
 
-Non-profits can reach out for a free Professional-level license for up to **300 seats on our SaaS platforms** once their **501(c)(3)** status has been validated. We reserve the right to refuse this license depending on what our research on the organization brings up, and we explicitly do **not** grant free licenses — even with 501(c)(3) status — to political or sports-based organizations.
+Non-profits can reach out for a free Professional-level license for up to **300 seats on our SaaS platforms** once their **501(c)(3)** status has been validated and we have investigated the NPO. We reserve the right to refuse to grant the NPO free license for any reason, without disclosure of reason, and we explicitly do **not** grant free licenses — even with 501(c)(3) status — to political or sports-based organizations.
 
 ## Contributing
 
